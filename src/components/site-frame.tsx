@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUp, Mail, MapPin, Menu, Phone, ScanLine, ShieldCheck, X } from "lucide-react";
+import { ArrowUp, Mail, MapPin, Menu, Moon, Phone, ScanLine, ShieldCheck, Sun, X } from "lucide-react";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { content, type Copy, type Language } from "../lib/content";
 import { getPageMetadata } from "../lib/education";
 import { routes, threatTopics } from "../lib/routes";
+import { themeStorageKey, type Theme } from "../lib/theme";
 
 const LocaleContext = createContext<Language>("az");
 
@@ -16,11 +17,13 @@ export function useLanguage() {
 
 export function SiteFrame({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>("az");
+  const [theme, setTheme] = useState<Theme>("dark");
   const pathname = usePathname();
   const copy = content[language];
   const metadata = routes.some((route) => route === pathname) ? getPageMetadata(pathname, language) : undefined;
 
   useEffect(() => {
+    if (document.documentElement.dataset.theme === "light") setTheme("light");
     try {
       if (window.localStorage.getItem("cyberguard-language") === "en") setLanguage("en");
     } catch {
@@ -41,6 +44,18 @@ export function SiteFrame({ children }: { children: ReactNode }) {
     }
   }
 
+  function toggleTheme() {
+    const root = document.documentElement;
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    setTheme(next);
+    try {
+      window.localStorage.setItem(themeStorageKey, next);
+    } catch {
+      // The selected palette still applies for the current visit.
+    }
+  }
+
   return <LocaleContext.Provider value={language}>
     {metadata && <>
       <title>{metadata.title}</title>
@@ -48,7 +63,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
     </>}
     <a className="skip-link" href="#main-content">{copy.skip}</a>
     <div id="home" />
-    <Header key={pathname} copy={copy} language={language} setLanguage={changeLanguage} />
+    <Header key={pathname} copy={copy} language={language} setLanguage={changeLanguage} theme={theme} toggleTheme={toggleTheme} />
     <main id="main-content">{children}</main>
     <Footer copy={copy} />
   </LocaleContext.Provider>;
@@ -64,10 +79,17 @@ function LanguagePicker({ language, onChange, label }: { language: Language; onC
   </div>;
 }
 
-function Header({ copy, language, setLanguage }: { copy: Copy; language: Language; setLanguage: (language: Language) => void }) {
+function Header({ copy, language, setLanguage, theme, toggleTheme }: {
+  copy: Copy;
+  language: Language;
+  setLanguage: (language: Language) => void;
+  theme: Theme;
+  toggleTheme: () => void;
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const toggle = useRef<HTMLButtonElement>(null);
+  const themeLabel = theme === "dark" ? copy.switchToLight : copy.switchToDark;
 
   const links = copy.nav.map((name, index) => (
     <Link key={routes[index]} href={routes[index]} aria-current={pathname === routes[index] ? "page" : undefined} onClick={() => setMenuOpen(false)}>{name}</Link>
@@ -84,6 +106,10 @@ function Header({ copy, language, setLanguage }: { copy: Copy; language: Languag
       <nav className="desktop-nav" aria-label={copy.navigation}>{links}</nav>
       <div className="header-controls">
         <LanguagePicker language={language} label={copy.language} onChange={setLanguage} />
+        <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}>
+          <Sun className="theme-sun" size={20} aria-hidden="true" />
+          <Moon className="theme-moon" size={20} aria-hidden="true" />
+        </button>
         <Link className="button primary header-cta" href="/scanner"><ScanLine size={17} />{copy.check}</Link>
         <button ref={toggle} className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? copy.closeMenu : copy.menu} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
       </div>

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/manrope";
 import "./globals.css";
+import "./light-theme.css";
 import { content } from "../lib/content";
+import { initializeTheme } from "../lib/theme";
 import { SiteFrame } from "../components/site-frame";
 
 export const metadata: Metadata = {
@@ -18,5 +20,10 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="az"><body><SiteFrame>{children}</SiteFrame></body></html>;
+  return (
+    <html lang="az" data-theme="dark" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: initializeTheme }} /></head>
+      <body><SiteFrame>{children}</SiteFrame></body>
+    </html>
+  );
 }

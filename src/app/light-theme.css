@@ -1,0 +1,129 @@
+.theme-toggle {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #35536b;
+  border-radius: 8px;
+  color: var(--text);
+  background: #112944;
+}
+
+.theme-toggle:hover { background: #1b3f58; }
+.theme-toggle .theme-moon { display: none; }
+
+@media (max-width: 1030px) and (min-width: 901px) {
+  .header-inner, .desktop-nav { gap: 16px; }
+  .header-controls { gap: 9px; }
+}
+
+@media (max-width: 380px) {
+  .header-inner { width: calc(100% - 24px); }
+  .header-inner, .header-controls { gap: 4px; }
+  .header .logo { gap: 5px; font-size: 17px; }
+  .header .logo-mark { width: 27px; height: 30px; }
+  .header .logo-mark svg { width: 19px; }
+  .language-picker button { min-width: 30px; }
+}
+
+/* Dark is defined in globals.css. Only the light palette overrides it. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f5f9ff;
+  --surface: #edf4fc;
+  --card: #fff;
+  --text: #0b223e;
+  --muted: #435874;
+  --blue: #1266cf;
+  --cyan: #007b87;
+  --line: #c8d8eb;
+  --link: #1259a8;
+  --link-hover: #0a4289;
+  --blue-tint: #e8f2ff;
+  --teal-tint: #e3f6f5;
+
+  .skip-link { color: #fff; }
+  .header { border-color: var(--line); background: #fffffffa; }
+  .logo-mark { border-color: #a9cbed; color: #0d62bf; background: var(--blue-tint); box-shadow: inset 0 0 14px #27a5f015; }
+  .logo-accent { color: var(--link); }
+  .language-picker { background: var(--surface); }
+  .language-picker button[aria-pressed="true"] { color: #0f4b91; background: #d4e7ff; }
+  .theme-toggle, .menu-toggle, .dialog-close { border-color: #abc1da; color: #173e68; background: #f1f7ff; }
+  .theme-toggle:hover, .menu-toggle:hover, .dialog-close:hover { background: #deedfd; }
+  .theme-toggle .theme-sun { display: none; }
+  .theme-toggle .theme-moon { display: block; }
+  .mobile-nav:not([hidden]) { border-color: var(--line); border-top: 0; background: #fff; box-shadow: 0 12px 25px #18355220; }
+  .mobile-nav > a[aria-current] { color: var(--link); background: var(--blue-tint); }
+
+  .button.primary { color: #fff; border-color: #0e54b9; background: linear-gradient(115deg, #185ed6, #064cac); box-shadow: 0 7px 23px #1460ca26; }
+  .button.primary:hover:not(:disabled) { border-color: #10469d; background: #124fab; box-shadow: 0 7px 26px #1460ca36; }
+  .button.secondary { border-color: #9bb5d1; background: #fff; }
+  .button.secondary:hover { border-color: #608bb7; background: var(--blue-tint); }
+  .text-action { color: var(--link); }
+  .text-action:hover:not(:disabled), .footer a:hover { color: var(--link-hover); }
+
+  .hero {
+    border-color: var(--line);
+    background: radial-gradient(ellipse at 77% 47%, #dfedff 0, #f0f6ff 51%, #f8fbff 82%);
+  }
+  .hero-tag { border-color: #a9cbed; color: var(--link-hover); background: var(--blue-tint); }
+  .hero h1 span { color: #0959b6; background-image: linear-gradient(99deg, #084fae 3%, #087582 89%); }
+  .hero-art {
+    background: url("/security-shield-light.webp") center / contain no-repeat;
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 57%, #000b 75%, transparent 100%);
+  }
+  .hero-art img { visibility: hidden; }
+  .hero-below { border-color: #9bb5d1; color: #315d8b; background: #fff; }
+  .hero-below:hover { border-color: var(--blue); color: var(--link-hover); }
+
+  .benefits, .academy { background: var(--surface); }
+  .eyebrow { color: var(--link); }
+  .benefit-card, .content-card { border-color: var(--line); background: linear-gradient(145deg, #fff, #f7fbff); }
+  .threats { border-color: var(--line); }
+  .threat-card, .education-card { background: var(--card); }
+  .content-card:hover, .content-card:focus-within, .threat-card:target,
+  .threat-guide:target, .threat-guide[data-current], .academy-module:target { border-color: #588dbf; }
+  .card-icon { border-color: #abcbed; color: #0c63bc; background: var(--blue-tint); }
+  .threat-card:nth-child(2n) .card-icon { border-color: #9bcecf; color: #076b75; background: var(--teal-tint); }
+  .lesson-icon { border-color: var(--line); color: #135eb1; background: radial-gradient(ellipse at 90% 35%, #b9defb, transparent 76%), #e5f2ff; }
+  .lesson-watermark { color: #1769b968; }
+
+  .internal-hero { background: radial-gradient(ellipse at 78% 60%, #dcecff, transparent 70%), #eef5ff; }
+  .internal-back { color: var(--muted); }
+  .threat-guide .guide-intro { color: #243f60; }
+  .education-list li::marker { color: var(--blue); }
+  .education-example { border-color: #528ec5; background: #edf5ff; }
+  .education-example h2, .education-example h3 { color: #154f90; }
+  .guide-action { border-color: var(--line); }
+  .guide-action h3, .guide-action svg { color: #08646e; }
+  .academy-module summary:hover { background: var(--blue-tint); }
+  .module-chevron { color: #1d65ad; }
+  .module-content { border-color: var(--line); }
+
+  .scanner-section { border-color: var(--line); background: radial-gradient(ellipse at 40% 65%, #def0ff, transparent 66%), #eaf4ff; }
+  .scanner-orbit { border-color: #99bfdc; color: #0c61ad; }
+  .scanner-orbit span { border-color: #77a8d4; background: #f7fbff; box-shadow: 0 0 0 10px #508bc533, 0 0 0 22px #508bc51c; }
+  .scanner-panel { border-color: #b2c9e1; background: #fff; box-shadow: 0 18px 48px #254f7c16; }
+  .demo-badge { border-color: #a2d1d2; color: #1b6068; background: var(--teal-tint); }
+  .scanner-panel textarea { border-color: #748fae; background: #f8fbff; }
+  .scanner-panel textarea::placeholder { color: #516985; }
+  .scanner-panel textarea[aria-invalid="true"] { border-color: #b33448; }
+  .demo-note, .scan-guidance { border-color: var(--line); }
+  .input-error { color: #a0233a; }
+  .scan-result { border-color: #accde4; background: #f0f8ff; }
+  .scan-result.low { border-color: #acd6c6; background: #effaf5; }
+  .scan-result.medium { border-color: #dbc290; background: #fff8e9; }
+  .scan-result.high { border-color: #e6b5bd; background: #fff2f4; }
+  .risk-label { color: #146347; }
+  .medium .risk-label { color: #754700; }
+  .high .risk-label { color: #98243b; }
+
+  .footer { border-color: var(--line); background: #edf4fc; }
+  .contact-demo { color: #14676f; }
+  .footer address svg { color: #1d68ad; }
+  .footer-bottom { border-color: var(--line); }
+  .article-dialog { border-color: #9ebcdb; background: var(--card); box-shadow: 0 20px 70px #10284b38; }
+  .article-dialog::backdrop { background: #1128447d; }
+  .article-dialog .article-intro { color: #263f60; }
+}
