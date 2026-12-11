@@ -61,9 +61,8 @@ export const content = {
       { title: "Saxta linklərdən necə qorunmalı?", intro: "Domen adlarını oxumağı və riskli keçidlərdən yayınmağı öyrən.", body: ["Ünvanda oxşar hərflərə, yazı səhvlərinə və gözlənilməz domenlərə bax. URL-dəki brend adı onun rəsmi sayt olduğunu göstərmir.", "Hesaba daxil olmaq və ya ödəniş etmək üçün rəsmi tətbiqdən və ya etibarlı əlfəcindən istifadə et. Gözlənilməz linki ayrıca kanaldan dəqiqləşdir."] },
     ],
     footerDescription: "Onlayn təhlükələri tanımağa və daha təhlükəsiz rəqəmsal vərdişlər qazanmağa kömək edən maarifləndirmə platforması.",
-    quick: "Sürətli keçidlər", footerThreats: "Təhlükələr", contact: "Əlaqə", demoContact: "Nümayiş əlaqə məlumatları",
-    phone: "Telefon", address: "Ünvan", email: "E-poçt", demoAddress: "Demo ünvan — Bakı, Azərbaycan",
-    rights: "Bütün hüquqlar qorunur.", back: "Yuxarı qayıt",
+    quick: "Sürətli keçidlər", footerThreats: "Təhlükələr", contact: "Əlaqə", demoPhone: "Nümunə telefon nömrəsi",
+    phone: "Telefon", address: "Ünvan", email: "E-poçt", back: "Yuxarı qayıt",
   },
   en: {
     metaTitle: "CyberGuard — Digital safety platform",
@@ -125,9 +124,8 @@ export const content = {
       { title: "How can you avoid fake links?", intro: "Read domain names with confidence and steer clear of risky links.", body: ["Check addresses for lookalike letters, misspellings, and unexpected domains. A brand name anywhere in the URL does not establish the site's identity.", "Use the official app or a trusted bookmark for sign-ins and payments. Verify unexpected links through a separate channel."] },
     ],
     footerDescription: "An awareness platform that helps you recognize online threats and develop safer digital habits.",
-    quick: "Quick links", footerThreats: "Threats", contact: "Contact", demoContact: "Demonstration contact details",
-    phone: "Phone", address: "Address", email: "Email", demoAddress: "Demo address — Baku, Azerbaijan",
-    rights: "All rights reserved.", back: "Back to top",
+    quick: "Quick links", footerThreats: "Threats", contact: "Contact", demoPhone: "Demo phone placeholder",
+    phone: "Phone", address: "Address", email: "Email", back: "Back to top",
   },
 };
 

@@ -108,16 +108,16 @@ function Footer({ copy }: { copy: Copy }) {
           : <Link href={`/threats#${threatTopics[index]}`}>{item.title}</Link>}</li>)}</ul></div>
         <div className="footer-contact">
           <h2>{copy.contact}</h2>
-          <p className="contact-demo">{copy.demoContact}</p>
+          <p className="contact-demo">{copy.demoPhone}</p>
           <address>
             <span><Phone size={15} aria-label={copy.phone} />+994 XX XXX XX XX</span>
-            <span><MapPin size={15} aria-label={copy.address} />{copy.demoAddress}</span>
-            <span><Mail size={15} aria-label={copy.email} />demo@example.com</span>
+            <span><MapPin size={15} aria-label={copy.address} /><bdi lang="az">Bakı, Azərbaycan</bdi></span>
+            <span><Mail size={15} aria-label={copy.email} />contact@cyberguard.example</span>
           </address>
         </div>
       </div>
       <div className="footer-bottom">
-        <p>© {new Date().getUTCFullYear()} CyberGuard. {copy.rights}</p>
+        <p>© {new Date().getUTCFullYear()} CyberGuard. <span lang="az">Bütün hüquqlar qorunur.</span></p>
         <a href="#home">{copy.back}<ArrowUp size={16} /></a>
       </div>
     </div>
